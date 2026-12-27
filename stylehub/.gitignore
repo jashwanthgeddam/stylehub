@@ -1,0 +1,13 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+server/uploads/*
+!server/uploads/.gitkeep
+.env
+client/.env
+server/.env
+server/data/local-db.json
+.DS_Store
+npm-debug.log*
+*.log

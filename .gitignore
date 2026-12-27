@@ -1,0 +1,7 @@
+node_modules/
+dist/
+node-runtime/
+.env
+*.log
+server/uploads/*
+!server/uploads/.gitkeep

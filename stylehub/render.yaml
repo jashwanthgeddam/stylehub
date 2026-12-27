@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: stylehub-storefront
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_LAN_CORS
+        value: "false"
+      - key: USE_LOCAL_DB
+        value: auto
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      # Optional: add MONGO_URI (MongoDB Atlas) to persist orders/users permanently across restarts
+      # - key: MONGO_URI
+      #   sync: false
+      # Optional: add Razorpay & Cloudinary keys for live payments and image hosting
+      # - key: RAZORPAY_KEY_ID
+      #   sync: false
+      # - key: RAZORPAY_KEY_SECRET
+      #   sync: false
+      # - key: CLOUDINARY_CLOUD_NAME
+      #   sync: false
+      # - key: CLOUDINARY_API_KEY
+      #   sync: false
+      # - key: CLOUDINARY_API_SECRET
+      #   sync: false
